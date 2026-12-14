@@ -1,0 +1,265 @@
+/* 创作工坊布局 */
+.candy {background-image:url("assets/candy.svg")}
+.space {background-image:url("assets/space.svg")}
+:is(.panda,.fox,.duck,.elephant,.penguin,.dino).sprite {background-image:url("assets/company.webp")}
+.panda{background-position:0 0}.fox{background-position:50% 0}.duck{background-position:100% 0}
+.elephant{background-position:0 100%}.penguin{background-position:50% 100%}.dino{background-position:100% 100%}
+body:not(.creating) .studio-only,.creating :is(#player,#mission,.program .heading),
+.program.alternate :is(#board,#scriptStrip,.tools) {display:none!important}
+.creating {--head:clamp(55px,7.3vh,72px);--gutter:clamp(16px,1.8vw,42px);--gap:clamp(12px,1.14vw,20px);
+  --bar:clamp(40px,5.2vh,57px);--header:clamp(66px,8.25vh,84px);
+  --control:clamp(40px,5.2vh,54px)}
+.creating main {
+  grid-template-columns: minmax(206px,20fr) minmax(0,38fr) minmax(0,42fr);
+  grid-template-areas:"box board stage";
+  margin-block:var(--gap);height:clamp(610px,calc(100dvh - var(--header) - var(--gap)*2),1020px);
+}
+.creating .game {grid-area:stage;padding:0 clamp(13px,1.18vw,24px) 16px}
+.creating .toolkit {grid-area:box}
+.creating .program {grid-area:board}
+.creating .panel {border-radius:21px}
+.creating .stage-title {gap:10px;font-size:clamp(18px,1.38vw,24px)}
+.creating .stage-title .icon {width:18px;color:#8295bb}
+.creating .stage-title:hover,.project-actions .icon-btn:hover {color:var(--blue)}
+.project-actions {display:flex;gap:8px;align-items:center}
+.project-actions .map-btn {padding:7px 12px;border-radius:11px;font-size:14px;gap:4px}
+.creating .toolkit .heading {font-size:clamp(17px,1.35vw,22px)}
+.creating #gameBody {position:relative}
+.creating .stage {border-radius:15px}
+.creating .stage-tools {justify-content:flex-end;gap:9px;pointer-events:none}
+.creating .stage-tools button {pointer-events:auto;width:clamp(30px,6.4cqw,44px);height:clamp(30px,6.4cqw,44px)}
+.creating .stars-tool .star {width:74%}
+.creating #counter {margin-right:auto}
+.creating .game-actions {grid-template-columns:1.3fr 1fr 1fr 1fr;gap:clamp(7px,.78vw,15px);margin:clamp(11px,1.6vh,20px) 0}
+.creating .game-actions button {height:var(--control);border-radius:13px;font-size:clamp(14px,1.15vw,21px);gap:.37em;letter-spacing:0}
+.creating .game-actions button .icon {width:1.18em}
+.creating .stop-run {background:#ffe9eb;box-shadow:0 4px #ffd1d5;color:#ed5566}
+.creating .stop-run:disabled {opacity:.75}
+.creating .game-actions .go.on {filter:saturate(1.18);box-shadow:0 4px #139960,0 0 0 3px #9fead4}
+#keypad {margin-top:10px;display:flex;gap:9px;justify-content:center}
+#keypad button {background:#eff5ff;color:#5272af;box-shadow:0 2px 0 #c6d8fa;border:1px solid #dce9ff;border-radius:10px;font-size:14px;padding:5px 15px}
+#keypad .key-left .icon {rotate:180deg}#keypad .key-up .icon {rotate:-90deg}#keypad .key-down .icon {rotate:90deg}
+#keypad:has(.key-space:only-child) {position:absolute;z-index:10;right:14px;bottom:calc(var(--control) + clamp(11px,1.6vh,20px)*2 + 19px);margin:0}
+#keypad .key-space:only-child {background:#fffffff2;box-shadow:0 2px 4px #203d6524;border-color:white;padding:6px 12px;gap:5px}
+#keypad button:active {background:#c6dcff}
+.creating .coin {transform:translate(-50%,-50%)}
+.performer {position:absolute;z-index:6;translate:-50% -50%;padding:0;aspect-ratio:1;touch-action:none;cursor:grab;transition:top .37s ease,left .37s ease,width .2s ease;white-space:normal}
+.performer .sprite {display:block;width:100%;height:100%;animation:breathe 3s ease-in-out infinite;filter:drop-shadow(0 .42cqw .28cqw #70401820);transform-origin:50% 70%}
+.performer:nth-child(2n) .sprite {animation-delay:-1.3s}
+.performer:before {content:"";position:absolute;bottom:-1%;width:66%;height:13%;left:17%;border-radius:50%;background:#4836153b;filter:blur(.55cqw);z-index:-1}
+.performer:hover .sprite {filter:drop-shadow(0 0 .5cqw white)}
+.performer.facing-left .sprite {scale:-1 1}
+.performer.dragging {transition:none;cursor:grabbing;z-index:9}
+.performer.dragging .sprite {filter:drop-shadow(0 1cqw 1.6cqw #6b4e5559)}
+.performer:has(.dialogue:not([hidden])) {z-index:8}
+.dialogue {position:absolute;bottom:106%;left:50%;translate:-50% 0;min-width:5em;max-width:40cqw;width:max-content;box-shadow:0 2px 6px #25467630;background:white;border-radius:15px;padding:8px 12px;font-size:clamp(12px,2.85cqw,20px);overflow-wrap:anywhere;color:#293e65;line-height:1.45}
+.dialogue:before {content:"";position:absolute;border:7px solid transparent;border-top-color:#fff;left:calc(50% - 7px);bottom:-13px}
+.bubble-below .dialogue {top:108%;bottom:auto}
+.bubble-below .dialogue:before {top:-13px;bottom:auto;rotate:180deg}
+.right-edge .dialogue {left:auto;right:47%;translate:15% 0}
+.left-edge .dialogue {left:47%;translate:-15% 0}
+.right-edge .dialogue:before {left:78%}.left-edge .dialogue:before {left:14%}
+/* 角色属性和背景 */
+#cast {border-top:1px solid #e8eef8;flex:none}
+#inspector,#castRow,.cast-list,#inspector label {display:flex;align-items:center}
+#inspector {gap:clamp(7px,1.04vw,21px);min-height:clamp(53px,7.15vh,80px);justify-content:space-between;font-size:clamp(13px,1vw,17px);color:#607498}
+#inspector label {gap:6px;font-weight:700;white-space:nowrap}
+#inspector input {width:3.85em;min-width:0;font-weight:650;color:#35496d;text-align:center;background:#f6f9ff;border:1px solid #d9e6f8;border-radius:11px;padding:7px 2px;appearance:textfield}
+#inspector input::-webkit-inner-spin-button,#inspector input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+#inspector .icon-btn {background:#f0f6ff;width:32px;height:32px;color:#477ae8}
+.role-props {font-size:1.13em;color:#283d62;min-width:0;gap:6px;justify-content:flex-start}
+.role-props .icon {width:1em;color:#6781aa}
+.role-props span,.cast-card span {text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#castRow {gap:10px;--width:clamp(62px,5.6vw,104px);--height:clamp(73px,10.15vh,115px);align-items:stretch}
+.cast-list {flex:0 1 auto;min-width:0;gap:9px;overflow:auto;scrollbar-width:thin;position:relative;scrollbar-color:#c6d5f2 transparent}
+#castRow button,.look-card {flex:none;border:2px solid #e2eafa;border-radius:14px;display:flex;flex-direction:column;gap:3px;font-size:clamp(12px,.95vw,16px);color:#566d92;position:relative}
+#castRow button {width:var(--width);height:var(--height);background:#fafcff}
+#castRow button:hover,.look-card:hover,.dialog-body .event-list button:hover {border-color:#89b4ff}
+#castRow .cast-card[aria-pressed=true],.look-card.selected,.dialog-body .event-list button.selected {background:#eef5ff;border-color:var(--blue);color:#356de7}
+#castRow button.performing {border-color:#f4b121;background:#fff8d9}
+.cast-card .sprite {height:61%;max-width:90%}
+.cast-card span {max-width:100%;padding-inline:5px}
+.cast-card .icon {position:absolute;right:4px;top:4px;background:white;color:#8396ba;border-radius:50%;padding:1px}
+#castRow .add-role,.look-card.add-role {border:2px dashed #c4d7fb;background:#f3f8ff;color:#5683df;gap:6px}
+#castRow .add-role .icon,.look-card.add-role .icon {width:2em;height:2em}
+#castRow .backdrop {width:calc(var(--width)*1.2);margin-left:auto;background:#fff}
+.backdrop .thumb {height:57%;width:86%;border-radius:8px}
+.backdrop .icon {width:1em;margin-left:3px}
+/* 脚本、造型、声音 */
+.creating .program .panel-head {padding:0 clamp(10px,1vw,18px)}
+#studioTabs,.event-scroll,#scriptStrip {display:flex;align-items:center;gap:6px}
+#studioTabs button {gap:.4em;padding:.64em .83em;color:#5f7494;font-size:clamp(14px,1.16vw,19px);border-radius:12px}
+#studioTabs button:hover,#studioTabs button[aria-pressed=true] {background:#eaf2ff;color:#3978f5}
+#studioTabs button .icon {width:1.18em}
+#scriptStrip {padding:9px 15px;justify-content:space-between;gap:8px;flex:none;border-bottom:1px solid #e4edfb}
+.event-scroll {min-width:0;overflow:auto;scrollbar-width:none;position:relative}
+#scriptStrip button {font-size:clamp(13px,1vw,16px);padding:.53em .78em;gap:.43em;border-radius:10px;color:#647ca0;background:#f2f6fc;flex:none}
+#scriptStrip .icon {width:1.1em;height:1.1em}
+#scriptStrip .icon:last-child:not(:only-child) {width:.84em}
+#scriptStrip .green-flag .icon:first-child {color:#23b976}
+#scriptStrip .ev[aria-pressed=true] {background:#fff4d4;color:#ac6d0c}
+#scriptStrip .add-script {background:#eaf2ff;color:#3c71e7}
+#scriptStrip button:hover {filter:brightness(.965)}
+#editExtras {overflow:auto;flex:1;min-height:0;padding:18px 5%;background:#f9fbff;color:#405679}
+#editExtras h3 {margin:8px 0 12px;font-size:18px}
+#editExtras p {font-size:15px;color:#577099;line-height:1.65}
+.costumes {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.costumes>div {position:relative;display:flex}
+.costumes .icon-btn {position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#edf3ff}
+.look-card {width:100%;background:white;padding:14px 0;gap:9px;min-height:106px;flex:auto}
+.look-card .sprite {width:70%;max-width:108px}
+.piano {display:flex;gap:3px;margin:16px 0}
+.piano button {background:linear-gradient(white 50%,color-mix(in srgb,var(--key) 12%,white));position:relative;flex:1;min-width:0;height:128px;align-items:flex-end;padding-bottom:13px;border-radius:6px 6px 12px 12px;color:var(--key);font-size:clamp(12px,1.05vw,18px);box-shadow:0 3px var(--key),inset 0 0 0 1px #dfebf8}
+.piano button:last-child {font-size:.72em}
+.piano button:is(:nth-child(1),:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(6)):after {content:"";position:absolute;top:0;right:-28%;width:52%;height:55%;background:linear-gradient(#3a4560,#556485);box-shadow:0 4px #263455;z-index:2;border-radius:0 0 8px 8px;pointer-events:none}
+.piano button:active {background:var(--key);color:white}
+.record-notes,.effect,.return-code {display:flex;align-items:center;font-size:14px;line-height:1.5}
+.record-notes {gap:6px;margin:20px 0 28px;cursor:pointer}
+.record-notes input {width:18px;height:18px;accent-color:#3978f5;flex:none}
+.effect {padding:11px 0;justify-content:space-between;border-top:1px solid #dde7f4}
+.effect button:first-child {color:#d54d92}
+.effect button:last-child,.return-code {font-size:13px;background:#e8f1ff;color:#427ae8;border-radius:9px;padding:8px 11px;gap:4px}
+.return-code {margin-top:18px}
+.dialog-body .event-list {display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+.event-list button {background:#f7faff;border:2px solid #e8f0fc;border-radius:12px;font-size:15px;padding:12px 4px}
+.event-list button .icon {color:#e7a020}
+.event-list button:first-child .icon {color:#20b479}
+.gallery button>.sprite {max-width:90px}
+.gallery {font-size:14px}
+.lineup.count-2 .sprite {width:38%}.lineup.count-3 .sprite {width:31%}
+.lineup.count-3 .sprite:first-child {order:1;width:37%}
+.lineup.count-3 .sprite:last-child {order:2;scale:-1 1}
+
+/* 窄屏下把舞台和角色移到积木上方。 */
+@media(min-width:961px) and (max-width:1170px){
+  .creating .program .panel-head {padding-inline:10px}
+  #studioTabs {gap:1px}
+  #studioTabs button {padding:8px;gap:5px}
+  #scriptStrip {padding:9px}
+  #scriptStrip button {font-size:12px;padding:7px;gap:4px}
+  .creating .tools .icon-btn {width:28px}
+  #inspector {gap:6px}
+  #inspector input {width:3.25em}
+  #castRow {--width:56px;gap:7px}
+  .cast-list {gap:6px}
+  .cast-card .sprite {height:55%}
+  .creating #stack {padding-left:22px}
+}
+@media(max-width:960px){
+  .creating {--gutter:14px;--gap:12px;--head:52px;--bar:43px;--control:39px}
+  .creating main {height:auto;grid-template-columns:minmax(195px,36fr) minmax(0,64fr);
+    grid-template-rows:auto max(470px,52dvh);grid-template-areas:"stage stage" "box board"}
+  .creating .game {display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);grid-template-rows:auto auto;gap:0 16px}
+  .creating .stage-head {grid-column:1/-1}
+  .creating .game #gameBody {display:flex;gap:0}
+  .creating .game #stage {flex:none;height:clamp(238px,33vw,315px)}
+  .creating .game-actions {margin:11px 0 0}
+  .creating .game .game-actions .go {grid-column:auto}
+  .creating #keypad:has(.key-space:only-child) {bottom:calc(var(--control) + 26px)}
+  #cast {border:none;min-width:0;background:#f5f8ff;border-radius:16px;padding:12px;align-self:stretch}
+  #castRow {display:grid;grid-template-columns:1fr 1fr;gap:9px;--height:77px}
+  .cast-list {grid-column:1/-1;position:relative}
+  #castRow .backdrop,#castRow .add-role {width:100%;height:52px;flex-direction:row;font-size:13px}
+  .backdrop .thumb {width:45px;height:33px}
+  #inspector {display:grid;grid-template-columns:repeat(3,1fr);gap:7px 8px;padding-bottom:14px}
+  .role-props {grid-column:1/3;padding-left:3px}
+  #inspector .icon-btn {justify-self:end;background:#fff}
+  #inspector label {flex-direction:column;gap:4px;align-items:flex-start;grid-row:2;min-width:0}
+  #inspector input {width:100%;background:white}
+  .creating .panel-head:not(.stage-head) {padding-inline:10px}
+  .creating .group .piece {min-width:84%}
+  .creating .program .tools .icon-btn {width:29px}
+  #studioTabs {gap:3px}
+  #studioTabs button {padding:8px;gap:6px}
+}
+@media(max-width:720px){
+  .creating {--gutter:10px;--gap:9px;--head:42px;--bar:38px;--control:35px;--header:auto}
+  .creating main {grid-template-columns: minmax(0,38fr) minmax(0,62fr);grid-template-rows:auto max(392px,49dvh)}
+  .creating .panel {border-radius:16px}
+  .creating .game {display:flex;padding:0 9px 10px}
+  .creating .game #stage {height:clamp(176px,50vw,302px);border-radius:11px}
+  .creating .stage-title {font-size:16px;gap:7px}
+  .project-actions {gap:3px}
+  .project-actions .map-btn {font-size:12px;padding:5px 8px}
+  .creating .game .game-actions {margin:9px 0 6px;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:7px}
+  .creating .game .game-actions button {border-radius:10px;font-size:13px;gap:4px}
+  .creating #keypad:has(.key-space:only-child) {bottom:calc(var(--control) + 28px);right:9px}
+  #keypad .key-space:only-child {font-size:11px;padding:4px 7px}
+  #keypad button {font-size:12px;padding:4px 12px}
+  .creating .stage-tools button {width:26px;height:26px;border-radius:8px}
+  #cast {padding:0;background:transparent}
+  #inspector {display:flex;gap:5px;min-height:39px;font-size:12px;padding:0}
+  .role-props {padding-left:0;font-size:12px;gap:2px}
+  #inspector label {flex-direction:row;gap:3px;align-items:center}
+  #inspector input {width:3.12em;border-radius:8px;padding:4px 1px}
+  #inspector .icon-btn {width:24px;height:24px;font-size:13px}
+  #castRow {display:flex;--height:61px;--width:52px;gap:6px}
+  #castRow button,#castRow .backdrop,#castRow .add-role {font-size:11px;gap:1px;border-radius:10px;height:var(--height);width:var(--width);flex-direction:column}
+  #castRow .backdrop {width:61px;gap:3px}
+  .cast-list {gap:6px}
+  .cast-card .sprite {height:59%}
+  .creating .panel-head:not(.stage-head) {padding:0 6px}
+  .creating .toolkit .heading {font-size:14px}
+  #studioTabs {gap:0}
+  #studioTabs button {font-size:12px;padding:6px 7px;border-radius:8px}
+  #studioTabs button .icon {display:none}
+  .creating .program .tools .icon-btn {width:24px;height:28px;font-size:12px}
+  .creating .tools .divider {display:none}
+  #scriptStrip {padding:6px 8px;gap:4px}
+  #scriptStrip button {font-size:11px;gap:3px;padding:6px;border-radius:8px}
+  #scriptStrip .add-script {padding:6px 7px}
+  #scriptStrip .add-script span {display:none}
+  .event-scroll {gap:4px}
+  .creating #stack {padding-left:12px}
+  .creating .group .piece {min-width:94%}
+  .costumes {grid-template-columns:repeat(2,1fr);gap:7px}
+  .look-card {font-size:11px;padding:8px 0}
+  .look-card .sprite {width:75%}
+  #editExtras {padding:10px}
+  #editExtras h3 {font-size:15px}
+  #editExtras p,.record-notes,.effect button,.return-code{font-size:12px}
+  .effect button:last-child {font-size:11px;padding:6px}
+  .piano {gap:1px}
+  .piano button {font-size:11px;height:94px}
+  .piano button:last-child {font-size:10px;white-space:normal;word-break:break-all}
+  .creating .expanded .game-actions {margin-bottom:0}
+  .creating .expanded #gameBody {height:min(94dvh,calc(78vw + 110px))}
+  .dialogue {font-size:11px;padding:6px 8px}
+}
+@media(max-width:380px){
+  .creating {--gutter:6px;--gap:6px}
+  .creating .game {padding-inline:7px}
+  #studioTabs button {padding:6px 4px}
+  .creating .program .tools .icon-btn {width:21px}
+  .creating .toolkit .heading {font-size:13px}
+  .creating .panel-head:not(.stage-head) {padding-inline:5px}
+  #inspector {gap:3px;font-size:11px}
+  #castRow {--width:47px;gap:4px}
+  #castRow .backdrop {width:52px}
+  .creating #stack {padding-left:8px}
+  .creating .game-actions button {font-size:12px}
+  .event-list button {font-size:13px}
+}
+
+
+/* 自绘造型 */
+.sprite.pixel-art {background-size:100% 100%;background-position:center;image-rendering:pixelated}
+.create-art {display:flex;border:2px dashed #a8c7ff;border-radius:12px;background:#f2f7ff;color:#3872ef;min-height:44px;width:100%;font-size:15px}
+.costumes .icon-btn.edit-pixel {left:4px;right:auto;color:#376de4}
+.pixel-studio {width:min(100%,50dvh);margin:auto}
+.pixel-tools,.swatches {display:flex;align-items:center;gap:6px}
+.pixel-tools {justify-content:space-between;margin-bottom:12px}
+.pixel-tools button {background:#edf4ff;border-radius:10px;font-size:14px;min-height:35px;padding:0 9px}
+.pixel-tools [aria-pressed=true] {color:white;background:#4078f5}
+#pixels {display:block;aspect-ratio:1;width:100%;outline:1px solid #d9e6fa;border-radius:8px;cursor:crosshair;touch-action:none}
+.swatches {margin-top:14px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+.swatches button {aspect-ratio:1;border-radius:30%;background:var(--swatch);box-shadow:inset 0 0 0 1px #273c6320}
+.swatches button[aria-pressed=true] {outline:2px solid #4276ff;outline-offset:2px}
+@media(max-width:440px){
+  .pixel-tools button {padding:0 6px;font-size:12px}
+  .pixel-studio {width:100%}
+  #scriptStrip .ev:not([aria-pressed=true]) .icon {display:none}
+  #scriptStrip .ev {padding:6px 5px}
+  .costumes .icon-btn {width:20px;height:20px;font-size:12px}
+}
+

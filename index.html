@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f1f7ff">
+  <title>哈基米儿童编程</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blocks.css">
+  <link rel="stylesheet" href="dialogs.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <a id="brand" href="" aria-label="哈基米儿童编程首页"><span class="logoCat"><i class="sprite cat"></i></span><span>哈基米儿童编程</span></a>
+    <nav aria-label="主菜单">
+      <button data-action="levels" class="active"><i data-icon="game"></i>编程闯关</button>
+      <button data-action="create"><i data-icon="palette"></i>自由创作</button>
+      <button data-action="works"><i data-icon="folder"></i>我的作品</button>
+      <button data-action="records"><i data-icon="trophy"></i>学习记录</button>
+    </nav>
+    <div class="userbar">
+      <button data-action="audio" title="关闭声音" class="icon-btn"><i data-icon="volume"></i></button>
+      <button data-action="guide" title="新手引导" class="icon-btn"><i data-icon="question"></i></button>
+      <span class="divider"></span>
+      <button data-action="profile" title="个人信息和家长管理" class="personal"><span class="avatar"><i class="sprite bunny"></i></span><i data-icon="down"></i></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="panel game">
+    <div class="panel-head stage-head" id="stageHeader"></div>
+    <div id="gameBody">
+      <div class="stage forest" id="stage" aria-label="小猫的冒险舞台">
+        <div id="land"></div>
+        <svg id="drawing" viewBox="0 0 1000 600" preserveAspectRatio="none"></svg>
+        <div id="performers"></div>
+        <div id="player"><div id="actor" class="sprite cat"></div><div id="speech" hidden></div></div>
+        <div class="stage-tools">
+          <div id="counter"></div>
+          <button class="studio-only icon-btn stars-tool" data-action="stars" title="摆星星"><i class="sprite star"></i></button>
+          <button title="放大舞台" class="icon-btn" data-action="expand"><i data-icon="expand"></i></button>
+        </div>
+        <div id="feedback" role="status" hidden></div>
+        <button id="tapCue" data-action="tap" hidden><i data-icon="hand"></i>点一下舞台继续</button>
+      </div>
+      <div id="keypad" hidden aria-label="舞台按键"></div>
+      <div class="challenge" id="mission"></div>
+      <div class="game-actions">
+        <button class="go" data-action="run"><i data-icon="flag"></i>运行</button>
+        <button class="studio-only stop-run" data-action="halt" title="停止全部脚本"><i data-icon="stop"></i>停止</button>
+        <button class="step" data-action="step" title="每次执行一步"><i data-icon="step"></i>单步</button>
+        <button class="reset" data-action="reset"><i data-icon="reset"></i>重置</button>
+      </div>
+    </div>
+    <div id="cast" class="studio-only">
+      <div id="inspector"></div>
+      <div id="castRow"></div>
+    </div>
+  </section>
+  <section class="panel toolkit">
+    <div class="panel-head">
+      <div class="heading"><i data-icon="puzzle"></i>积木盒</div>
+      <button class="icon-btn picker" title="选择积木分类" data-action="categories"><i data-icon="filter"></i></button>
+    </div>
+    <div class="library" id="library"></div>
+  </section>
+  <section class="panel program">
+    <div class="panel-head">
+      <div class="heading"><i data-icon="code"></i>编程区</div>
+      <div id="studioTabs" class="studio-only" aria-label="编辑内容">
+        <button data-pane="code"><i data-icon="code"></i>代码</button>
+        <button data-pane="looks"><i data-icon="palette"></i>造型</button>
+        <button data-pane="sound"><i data-icon="sound"></i>声音</button>
+      </div>
+      <div class="tools">
+        <button class="icon-btn" title="撤销 (Ctrl+Z)" data-action="undo"><i data-icon="undo"></i></button>
+        <button class="icon-btn" title="重做 (Ctrl+Y)" data-action="redo"><i data-icon="redo"></i></button>
+        <span class="divider"></span>
+        <button class="icon-btn" title="清空积木" data-action="clear"><i data-icon="trash"></i></button>
+      </div>
+    </div>
+    <div id="scriptStrip" class="studio-only"></div>
+    <div id="editExtras" hidden></div>
+    <div id="board" tabindex="0" aria-label="编程区，可拖动积木到这里">
+      <div id="stack"></div>
+    </div>
+    <div class="board-bottom">
+      <div class="saved"><i data-icon="cloud"></i><span id="saveState">已自动保存</span></div>
+      <div class="zoom">
+        <button data-action="minus" title="缩小"><i data-icon="minus"></i></button>
+        <button data-action="zoom" title="恢复默认大小">100%</button>
+        <button data-action="plus" title="放大"><i data-icon="plus"></i></button>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div id="dialogContent"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script src="icons.js"></script>
+<script src="engine.js"></script>
+<script src="editor.js"></script>
+<script src="app.js"></script>
+<script src="pixel.js"></script>
+<script src="projects.js"></script>
+<script src="runtime.js"></script>
+<script src="workshop.js"></script>
+<script src="theater.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
+
